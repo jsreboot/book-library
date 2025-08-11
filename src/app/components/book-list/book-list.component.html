@@ -1,0 +1,119 @@
+<div class="book-list-container">
+  <div class="header">
+    <div class="title-section">
+      <h1 class="page-title">
+        <mat-icon class="title-icon">library_books</mat-icon>
+        Каталог книг
+      </h1>
+      <p class="subtitle">Найдите вашу следующую любимую книгу</p>
+    </div>
+
+    <div class="actions-section">
+      <button mat-raised-button color="primary" (click)="navigateToAddBook()" class="add-button">
+        <mat-icon>add</mat-icon>
+        Добавить книгу
+      </button>
+    </div>
+  </div>
+
+  <div class="controls-section">
+    <div class="search-section">
+      <app-search (searchChange)="onSearchChange($event)"></app-search>
+    </div>
+
+    <div class="view-toggle-section">
+      <mat-button-toggle-group
+        [value]="viewMode"
+        (change)="toggleViewMode($event.value)"
+        class="view-toggle">
+        <mat-button-toggle value="grid" matTooltip="Вид плитками">
+          <mat-icon>grid_view</mat-icon>
+        </mat-button-toggle>
+        <mat-button-toggle value="list" matTooltip="Вид списком">
+          <mat-icon>view_list</mat-icon>
+        </mat-button-toggle>
+      </mat-button-toggle-group>
+    </div>
+  </div>
+
+  <div class="content-section" *ngIf="books$ | async as books; else loading">
+    <div
+      class="books-container"
+      [ngClass]="{
+        'books-grid': viewMode === 'grid',
+        'books-list': viewMode === 'list'
+      }">
+
+      <mat-card
+        *ngFor="let book of books"
+        class="book-card"
+        [ngClass]="{'book-card-list': viewMode === 'list'}">
+
+        <div *ngIf="viewMode === 'grid'">
+          <mat-card-header class="card-header">
+            <div class="book-avatar">
+              <mat-icon>book</mat-icon>
+            </div>
+            <div class="header-content">
+              <mat-card-title class="book-title">{{ book.title }}</mat-card-title>
+              <mat-card-subtitle class="book-author">{{ book.author }}</mat-card-subtitle>
+            </div>
+          </mat-card-header>
+
+          <mat-card-content class="card-content">
+            <p class="book-description">{{ book.description | slice:0:120 }}...</p>
+            <div class="book-details">
+              <mat-chip-set>
+                <mat-chip class="genre-chip">{{ book.genre }}</mat-chip>
+                <mat-chip class="year-chip">{{ book.publishedYear }}</mat-chip>
+              </mat-chip-set>
+            </div>
+          </mat-card-content>
+
+          <mat-card-actions class="card-actions">
+            <button mat-button color="primary" (click)="viewBookDetails(book.id)">
+              <mat-icon>visibility</mat-icon>
+              Подробнее
+            </button>
+          </mat-card-actions>
+        </div>
+
+        <div *ngIf="viewMode === 'list'" class="list-content">
+          <div class="list-main">
+            <div class="book-avatar-list">
+              <mat-icon>book</mat-icon>
+            </div>
+            <div class="book-info">
+              <h3 class="book-title-list">{{ book.title }}</h3>
+              <p class="book-author-list">{{ book.author }}</p>
+              <p class="book-description-list">{{ book.description | slice:0:150 }}...</p>
+            </div>
+          </div>
+          <div class="list-meta">
+            <mat-chip-set class="chips-list">
+              <mat-chip class="genre-chip">{{ book.genre }}</mat-chip>
+              <mat-chip class="year-chip">{{ book.publishedYear }}</mat-chip>
+            </mat-chip-set>
+            <button mat-button color="primary" (click)="viewBookDetails(book.id)" class="details-button">
+              <mat-icon>visibility</mat-icon>
+              Подробнее
+            </button>
+          </div>
+        </div>
+      </mat-card>
+    </div>
+
+    <div *ngIf="books.length === 0" class="empty-state">
+      <mat-icon class="empty-icon">search_off</mat-icon>
+      <h3>Книги не найдены</h3>
+      <p>Попробуйте изменить параметры поиска</p>
+    </div>
+  </div>
+
+  <ng-template #loading>
+    <div class="loading-container">
+      <mat-spinner color="primary"></mat-spinner>
+      <p class="loading-text">Загружаем книги...</p>
+    </div>
+  </ng-template>
+</div>

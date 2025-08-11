@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary-color: #3f51b5;
+  --primary-dark: #303f9f;
+  --accent-color: #673ab7;
+  --accent-dark: #512da8;
+  --background-color: #f8faff;
+  --surface-color: #ffffff;
+  --text-primary: #1a237e;
+  --text-secondary: #5c6bc0;
+  --text-muted: #9e9e9e;
+  --gradient-primary: linear-gradient(135deg, #3f51b5 0%, #673ab7 100%);
+  --gradient-card: linear-gradient(145deg, #ffffff 0%, #f8faff 100%);
+  --shadow-light: 0 2px 8px rgba(63, 81, 181, 0.1);
+  --shadow-medium: 0 4px 16px rgba(63, 81, 181, 0.15);
+  --shadow-heavy: 0 8px 32px rgba(63, 81, 181, 0.2);
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', 'Roboto', "Helvetica Neue", sans-serif;
+  background: var(--background-color);
+  color: var(--text-primary);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.mat-mdc-raised-button.mat-primary {
+  background: var(--gradient-primary) !important;
+  color: white !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0.5px !important;
+  box-shadow: var(--shadow-medium) !important;
+  transition: all 0.3s ease !important;
+  border: none !important;
+}
+
+.mat-mdc-raised-button.mat-primary:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-heavy) !important;
+}
+
+.mat-mdc-button.mat-primary {
+  color: var(--primary-color) !important;
+  font-weight: 600 !important;
+}
+
+.mat-mdc-icon-button.mat-primary {
+  color: var(--primary-color) !important;
+}
+
+.mat-button-toggle-group {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(63, 81, 181, 0.2) !important;
+  box-shadow: var(--shadow-light) !important;
+}
+
+.mat-button-toggle {
+  border: none !important;
+  border-radius: 0 !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--text-secondary) !important;
+  transition: all 0.3s ease !important;
+}
+
+.mat-button-toggle:first-child {
+  border-top-left-radius: 12px !important;
+  border-bottom-left-radius: 12px !important;
+}
+
+.mat-button-toggle:last-child {
+  border-top-right-radius: 12px !important;
+  border-bottom-right-radius: 12px !important;
+}
+
+.mat-button-toggle-checked {
+  background: var(--gradient-primary) !important;
+  color: white !important;
+}
+
+.mat-button-toggle-checked .mat-button-toggle-label-content {
+  color: white !important;
+}
+
+.mat-button-toggle-checked mat-icon {
+  color: white !important;
+}
+
+.mat-button-toggle:hover:not(.mat-button-toggle-checked) {
+  background: rgba(63, 81, 181, 0.1) !important;
+}
+
+.mat-button-toggle-checked .mat-pseudo-checkbox-checked::after {
+  color: #ffffff !important;
+}
+
+.mat-button-toggle .mat-button-toggle-ripple {
+  border-radius: inherit !important;
+}
+
+.mat-mdc-card {
+  border-radius: 16px !important;
+  box-shadow: var(--shadow-light) !important;
+  background: var(--gradient-card) !important;
+  transition: all 0.3s ease !important;
+  border: 1px solid rgba(63, 81, 181, 0.08) !important;
+}
+
+.mat-mdc-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: var(--shadow-heavy) !important;
+}
+
+.mat-mdc-chip {
+  background: linear-gradient(45deg, var(--primary-color), var(--accent-color)) !important;
+  color: white !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  border: none !important;
+}
+
+.mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) .mdc-evolution-chip__text-label {
+  color: white !important;
+}
+
+.mat-mdc-chip .mdc-evolution-chip__text-label {
+  color: white !important;
+}
+
+.mat-mdc-form-field {
+  --mdc-filled-text-field-focus-active-indicator-color: var(--primary-color) !important;
+  --mdc-filled-text-field-focus-label-text-color: var(--primary-color) !important;
+  --mdc-outlined-text-field-outline-color: rgba(63, 81, 181, 0.3) !important;
+  --mdc-outlined-text-field-focus-outline-color: var(--primary-color) !important;
+}
+
+.mat-mdc-text-field-wrapper {
+  border-radius: 12px !important;
+}
+
+.mat-toolbar {
+  background: var(--gradient-primary) !important;
+  color: white !important;
+  box-shadow: var(--shadow-medium) !important;
+}
+
+.mat-mdc-button .mdc-button__label,
+.mat-mdc-raised-button .mdc-button__label,
+.mat-mdc-outlined-button .mdc-button__label {
+  color: inherit !important;
+}
+
+.mat-mdc-raised-button.mat-primary .mdc-button__label,
+.mat-mdc-raised-button.mat-primary mat-icon {
+  color: white !important;
+}
+
+.mat-button-toggle-label-content {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: inherit !important;
+}
+
+.mat-button-toggle mat-icon {
+  color: inherit !important;
+}

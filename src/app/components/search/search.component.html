@@ -1,0 +1,11 @@
+<div class="search-container">
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Поиск книг</mat-label>
+    <input
+      matInput
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="onSearchInput($event)"
+      placeholder="Введите название или автора">
+    <mat-icon matSuffix class="search-icon">search</mat-icon>
+  </mat-form-field>
+</div>

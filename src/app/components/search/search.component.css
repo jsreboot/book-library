@@ -1,0 +1,43 @@
+
+.search-container {
+  width: 100%;
+}
+
+.search-field {
+  width: 100%;
+  font-size: 1rem;
+}
+
+.search-field .mat-mdc-form-field-wrapper {
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+.search-field .mat-mdc-text-field-wrapper {
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.search-field:hover .mat-mdc-text-field-wrapper {
+  background: rgba(255, 255, 255, 1) !important;
+  box-shadow: var(--shadow-light);
+}
+
+.search-field.mat-focused .mat-mdc-text-field-wrapper {
+  box-shadow: var(--shadow-medium) !important;
+}
+
+.search-icon {
+  color: var(--text-secondary) !important;
+  transition: color 0.3s ease;
+}
+
+.search-field.mat-focused .search-icon {
+  color: var(--primary-color) !important;
+}
+
+.mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
